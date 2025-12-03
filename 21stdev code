@@ -1,0 +1,1613 @@
+You are tasked with integrating an existing React component bundle into the codebase.
+
+The codebase should support:
+- React with TypeScript
+- Tailwind CSS (v3 or v4)
+- Modern build tools (Vite/Next.js)
+
+If your project doesn't support these, provide instructions on how to set them up.
+
+IMPORTANT: The App.tsx file is a showcase/example demonstrating the component usage. You should:
+1. Analyze the App component to understand how all the pieces work together
+2. Review the supporting components and utilities 
+3. Integrate the relevant parts into your project structure
+4. Adapt the implementation to match your project's patterns and requirements
+
+## Styles
+
+### index.css
+
+```css
+@import "tailwindcss";
+
+```
+
+
+## Component Files
+
+### components/useorigin-com/components/NavigationBar.tsx
+
+```tsx
+import { useState } from 'react';
+
+export default function NavigationBar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
+  const toggleProducts = () => {
+    setProductsOpen(!productsOpen);
+  };
+
+  return (
+    <div
+      data-animation="default"
+      className="fixed top-6 left-6 right-6 z-[1000] backdrop-blur-[24px] bg-[#0f10110f] border border-[#ffffff26] rounded-xl mb-10 max-lg:top-4 max-lg:left-4 max-lg:right-4"
+      data-wf--navbar--variant="base"
+      data-easing2="ease"
+      data-easing="ease"
+      data-collapse="medium"
+      role="banner"
+      data-duration="400"
+      aria-expanded="true"
+    >
+      <div className="flex justify-between items-center py-1 px-1 pl-6 relative max-lg:pl-1">
+        <div className="w-[135px] max-sm:w-auto">
+          <a
+            href="https://useorigin.com/"
+            aria-current="page"
+            className="inline-block pl-2.5 pr-2.5 relative max-sm:pr-2.5"
+            aria-label="home"
+          >
+            <img
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68ace085523f69f53bf899cf_logo.svg"
+              loading="lazy"
+              alt="logo"
+              className="inline-block max-w-full align-middle"
+            />
+          </a>
+        </div>
+        <div className="flex-1 flex justify-center items-center ml-8 pr-2.5 max-lg:justify-end max-lg:ml-1 max-lg:pr-0 max-sm:justify-start max-sm:ml-1">
+          <nav
+            role="navigation"
+            className={`flex justify-start items-center gap-2 bg-transparent relative transition-all duration-300 ease-in-out max-lg:flex-col max-lg:bg-white max-lg:rounded-xl max-lg:w-full max-lg:p-4 max-lg:gap-1 max-lg:absolute max-lg:top-full max-lg:left-0 ${
+              menuOpen
+                ? "max-lg:flex max-lg:opacity-100 max-lg:visible"
+                : "max-lg:hidden max-lg:opacity-0 max-lg:invisible"
+            }`}
+          >
+            <div className="relative group">
+              <div
+                className="flex gap-3 cursor-pointer h-full py-2 px-3 rounded-lg bg-[#ffffff0a] text-white uppercase font-['Roboto_Mono'] text-xs font-normal leading-[1.5em] tracking-[0.25px] transition-all duration-300 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:bg-[#ffffff29] max-lg:text-black max-lg:text-center max-lg:bg-transparent max-lg:justify-center max-lg:pl-0 max-lg:pr-0 max-lg:font-medium max-lg:gap-2 max-lg:max-w-max max-lg:mx-auto"
+                onClick={toggleProducts}
+              >
+                <div className="uppercase text-xs font-medium leading-[150%]">Products</div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 17"
+                  fill="none"
+                  className={`my-auto mr-2.5 transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] max-lg:mr-0 max-lg:static ${
+                    productsOpen ? "max-lg:rotate-45" : ""
+                  }`}
+                >
+                  <path
+                    d="M12 6.5L8 10.5L4 6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div
+                className={`absolute top-full left-1/2 -translate-x-1/2 min-w-[150px] mt-2 p-1 bg-white rounded-xl font-['Roboto_Mono'] tracking-[-0.03px] transition-all duration-300 ease-in-out opacity-0 invisible group-hover:opacity-100 group-hover:visible max-lg:opacity-100 max-lg:visible max-lg:mt-0 max-lg:static max-lg:transform-none ${
+                  productsOpen ? "max-lg:block" : "max-lg:hidden"
+                }`}
+              >
+                <div className="flex flex-col items-stretch">
+                  <a
+                    href="https://useorigin.com/products/spending"
+                    className="text-black uppercase rounded-md py-[7px] px-[15px] text-xs font-medium tracking-[0.25px] no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-black hover:bg-[#00000014] max-lg:text-center max-lg:flex max-lg:justify-center max-lg:items-start"
+                  >
+                    Spending
+                  </a>
+                  <a
+                    href="https://useorigin.com/products/investing"
+                    className="text-black uppercase rounded-md py-[7px] px-[15px] text-xs font-medium tracking-[0.25px] no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-black hover:bg-[#00000014] max-lg:text-center max-lg:flex max-lg:justify-center max-lg:items-start"
+                  >
+                    Investing
+                  </a>
+                  <a
+                    href="https://useorigin.com/products/forecasting"
+                    className="text-black uppercase rounded-md py-[7px] px-[15px] text-xs font-medium tracking-[0.25px] no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-black hover:bg-[#00000014] max-lg:text-center max-lg:flex max-lg:justify-center max-lg:items-start"
+                  >
+                    Forecasting
+                  </a>
+                  <a
+                    href="https://useorigin.com/products/estate-planning"
+                    className="text-black uppercase rounded-md py-[7px] px-[15px] text-xs font-medium tracking-[0.25px] no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-black hover:bg-[#00000014] max-lg:text-center max-lg:flex max-lg:justify-center max-lg:items-start"
+                  >
+                    Estate Planning
+                  </a>
+                  <a
+                    href="https://useorigin.com/couples"
+                    className="text-black uppercase rounded-md py-[7px] px-[15px] text-xs font-medium tracking-[0.25px] no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-black hover:bg-[#00000014] max-lg:text-center max-lg:flex max-lg:justify-center max-lg:items-start"
+                  >
+                    Couples
+                  </a>
+                </div>
+              </div>
+            </div>
+            <a
+              href="https://useorigin.com/employers"
+              className="flex text-white uppercase bg-[#ffffff0a] rounded-lg py-2 px-3 font-['Roboto_Mono'] text-xs font-normal leading-[1.5em] tracking-[0.25px] no-underline transition-all duration-300 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:bg-[#ffffff29] max-lg:text-black max-lg:text-center max-lg:bg-transparent max-lg:justify-center max-lg:pl-0 max-lg:pr-0 max-lg:font-medium"
+            >
+              For Employers
+            </a>
+            <a
+              href="https://useorigin.com/resources"
+              className="flex text-white uppercase bg-[#ffffff0a] rounded-lg py-2 px-3 font-['Roboto_Mono'] text-xs font-normal leading-[1.5em] tracking-[0.25px] no-underline transition-all duration-300 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:bg-[#ffffff29] max-lg:text-black max-lg:text-center max-lg:bg-transparent max-lg:justify-center max-lg:pl-0 max-lg:pr-0 max-lg:font-medium"
+            >
+              Resources
+            </a>
+            <a
+              href="https://app.useorigin.com/authentication/login"
+              target="_blank"
+              className="hidden text-white uppercase bg-[#ffffff0a] rounded-lg py-2 px-3 font-['Roboto_Mono'] text-xs font-normal leading-[1.5em] tracking-[0.25px] no-underline transition-all duration-300 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:bg-[#ffffff29] max-lg:flex max-lg:text-black max-lg:text-center max-lg:bg-transparent max-lg:justify-center max-lg:pl-0 max-lg:pr-0 max-lg:font-medium"
+            >
+              Log In
+            </a>
+          </nav>
+          <div
+            className="cursor-pointer text-white rounded-lg py-[17px] px-[14px] transition-all duration-300 ease-in-out hidden overflow-hidden max-lg:block max-sm:py-3 max-sm:px-[9px]"
+            onClick={toggleMenu}
+          >
+            <div
+              className={`pointer-events-none bg-current w-5 h-0.5 transition-all duration-300 ease-in-out origin-left ${
+                menuOpen ? "translate-x-[3px] -translate-y-px rotate-45" : ""
+              }`}
+            ></div>
+            <div
+              className={`pointer-events-none bg-current w-5 h-0.5 my-1 transition-all duration-300 ease-in-out origin-left ${
+                menuOpen ? "opacity-0" : ""
+              }`}
+            ></div>
+            <div
+              className={`pointer-events-none bg-current w-5 h-0.5 transition-all duration-300 ease-in-out origin-left ${
+                menuOpen ? "translate-x-[3px] translate-y-px -rotate-45" : ""
+              }`}
+            ></div>
+          </div>
+        </div>
+        <div className="flex gap-2.5 justify-center items-center">
+          <a
+            href="https://app.useorigin.com/authentication/login"
+            target="_blank"
+            className="flex text-white uppercase bg-[#ffffff0a] rounded-lg py-2 px-3 font-['Roboto_Mono'] text-xs font-normal leading-[1.5em] tracking-[0.25px] no-underline transition-all duration-300 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:bg-[#ffffff29] max-lg:hidden"
+          >
+            Log In
+          </a>
+          <a
+            href="https://app.useorigin.com/sign-up/dtc"
+            target="_blank"
+            className="inline-flex gap-1 text-black bg-white rounded-lg py-3 px-[18px] font-['Roboto_Mono'] text-xs font-medium no-underline transition-all duration-200 hover:bg-[#ffffffdb] max-lg:justify-center max-lg:items-center max-lg:w-auto"
+          >
+            <div className="tracking-[0.25px]">Get Started</div>
+            <img
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acbf05f9c3214369b19570_ArrowRight.svg"
+              loading="lazy"
+              alt="ArrowRight"
+              className="w-[15px]"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/Hero.tsx
+
+```tsx
+export default function HeroComponent() {
+  return (
+    <div className="relative bg-transparent pt-0 px-0 pb-0">
+      <div className="relative z-10 bg-gradient-to-b from-transparent to-[#0f1011] rounded-none flex justify-center items-center w-full min-h-screen mx-auto pt-[180px] px-[100px] pb-[50px] overflow-hidden md:px-[5%] sm:pt-[130px] sm:px-[50px] sm:pb-[70px] xs:pt-[100px] xs:px-6 xs:pb-[70px]">
+        <div className="relative z-[2] max-w-[1200px] mx-auto">
+          <div className="text-center max-w-[980px] mx-auto" style={{ opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d' }}>
+            <div className="flex justify-center items-start">
+              <div className="bg-gradient-to-r from-[#d7f5ff] to-[#d7f5ff] rounded-lg flex justify-center items-center h-auto mb-6 py-[5px] px-[10px]">
+                <p className="text-[#017494] uppercase font-['Roboto_Mono',sans-serif] text-[12px] leading-[135%] font-medium mb-0">
+                  $1 for 1 year — limited time
+                </p>
+              </div>
+            </div>
+            
+            <h1 className="mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[96px] font-light leading-[90%] text-white md:text-[60px] sm:text-[60px] xs:text-[40px] xs:mb-4">
+              <em>Own</em> your wealth.
+            </h1>
+            
+            <div className="max-w-[420px] mb-6 mx-auto sm:mb-4">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-white">
+                Origin is your personal AI Financial Advisor.
+              </p>
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0">
+                Track your spending, investments, net worth and optimize your financial future—all in one place.
+              </p>
+            </div>
+            
+            <a 
+              href="https://app.useorigin.com/sign-up/dtc" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex gap-1 items-center text-black bg-white rounded-lg py-3 px-[18px] font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline transition-colors duration-200 hover:bg-[#ffffffdb] md:justify-center md:items-center"
+            >
+              <div className="tracking-[0.25px]">Get Started</div>
+              <img 
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acbf05f9c3214369b19570_ArrowRight.svg" 
+                loading="lazy" 
+                alt="ArrowRight" 
+                className="w-[15px]"
+              />
+            </a>
+            
+            <a 
+              href="https://app.useorigin.com/sign-up/dtc" 
+              target="_blank"
+              rel="noopener noreferrer" 
+              className="relative z-[2] flex gap-5 justify-between items-center w-full max-w-[590px] mt-10 mx-auto py-[10px] px-8 pr-[10px] rounded-full no-underline backdrop-blur-[24px] bg-white/[0.12] border border-white/[0.15] shadow-[0_18px_20px_rgba(0,0,0,0.2)] sm:mt-[30px] sm:py-[7px] sm:px-[25px] sm:pr-[7px] xs:max-w-none"
+            >
+              <div className="text-white text-center font-['Suisseintl',Arial,sans-serif] text-base font-light leading-[100%] no-underline inline-block sm:text-[13px] sm:leading-[1.2em]">
+                Where am I overspending this month?
+              </div>
+              <div className="bg-white/[0.24] rounded-full flex-none flex justify-center items-center w-[60px] h-[60px] md:w-[50px] md:h-[50px] sm:w-10 sm:h-10">
+                <img 
+                  loading="lazy" 
+                  src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acc0dd9b190be3a4886ccb_up-arrow.svg" 
+                  alt="up-arrow" 
+                  className="w-4 sm:w-[14px]"
+                />
+              </div>
+            </a>
+            
+            <div className="max-w-[420px] my-6 mx-auto sm:mb-0">
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0 xs:text-[13px]">
+                Track everything. Ask anything.
+              </p>
+            </div>
+            
+            <div className="max-w-[420px] my-6 mx-auto sm:mb-0">
+              <img 
+                loading="lazy" 
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd7a5e5cde3d99e192e5e_Group%2048099590.svg" 
+                alt="certificate-img"
+                className="max-w-full inline-block align-middle"
+              />
+            </div>
+          </div>
+        </div>
+        
+        <div 
+          data-poster-url="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9%2F68bb73e8d95f81619ab0f106_Clouds1-poster-00001.jpg" 
+          data-video-urls="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9%2F68bb73e8d95f81619ab0f106_Clouds1-transcode.mp4,https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9%2F68bb73e8d95f81619ab0f106_Clouds1-transcode.webm" 
+          data-autoplay="true" 
+          data-loop="true" 
+          data-wf-ignore="true" 
+          className="z-[1] object-cover w-full h-full absolute inset-0"
+        >
+          <video 
+            id="fa2a76f8-1e13-c65a-bdcf-b101057b8371-video" 
+            autoPlay 
+            loop 
+            style={{ backgroundImage: 'url("https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9%2F68bb73e8d95f81619ab0f106_Clouds1-poster-00001.jpg")' }} 
+            muted 
+            playsInline 
+            data-wf-ignore="true" 
+            data-object-fit="cover"
+            className="w-full h-full object-cover"
+          >
+            <source src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9%2F68bb73e8d95f81619ab0f106_Clouds1-transcode.mp4" data-wf-ignore="true" />
+            <source src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9%2F68bb73e8d95f81619ab0f106_Clouds1-transcode.webm" data-wf-ignore="true" />
+          </video>
+          <div className="bg-transparent bg-gradient-to-t from-[#0f1011] to-transparent absolute inset-0 xs:bg-black/[0.38]"></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/SimplifyMoney.tsx
+
+```tsx
+export default function SimplifyMoney() {
+  return (
+    <div className="bg-[#0f1011] py-[100px] px-8 md:py-[70px] md:px-4 max-[479px]:py-[70px] max-[479px]:px-4">
+      <div className="relative z-[1] max-w-[1400px] mx-auto pb-0 overflow-visible">
+        <div className="relative z-[2] max-w-[1200px] mx-auto opacity-0 animate-[fadeIn_0.6s_ease-in-out_0.2s_forwards]">
+          <div className="text-center max-w-[980px] mx-auto">
+            <h3 className="text-[80px] leading-[1em] font-normal font-['Lyondisplay_App',Georgia,sans-serif] mt-0 mb-6 text-white max-[991px]:max-w-[650px] max-[767px]:text-[55px] max-[767px]:max-w-[550px]">
+              <em className="italic font-light font-['Lyondisplay_App',Georgia,sans-serif]">Simplify</em> your money
+            </h3>
+          </div>
+        </div>
+        <div className="py-0 px-8 pb-0 flex md:px-4 max-[479px]:px-4">
+          <div className="relative z-[1] max-w-[1400px] mx-auto pb-0 overflow-visible">
+            <div className="relative z-[2] max-w-[1200px] mx-auto opacity-0 animate-[fadeIn_0.6s_ease-in-out_0.4s_forwards]">
+              <div className="text-center max-w-[980px] mx-auto">
+                <div className="phone_container">
+                  <img 
+                    alt="phone1" 
+                    loading="lazy" 
+                    src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bb319d2327f0531c6d5b7f_phone1.png"
+                    className="inline-block max-w-full align-middle select-none"
+                    draggable="false"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/TrackEverything.tsx
+
+```tsx
+export default function TrackEverything() {
+  return (
+    <div className="py-[100px] px-8 lg:py-[70px] md:py-[70px] sm:py-[70px] sm:px-4">
+      <div className="relative max-w-[1400px] mx-auto overflow-hidden lg:overflow-visible">
+        <div className="relative z-[2] max-w-[1200px] mx-auto">
+          <div 
+            className="text-center max-w-[980px] mx-auto"
+            style={{ opacity: 0 }}
+          >
+            <h2 className="text-white font-light text-[96px] leading-[90%] mt-0 mb-6 font-['Lyondisplay',Arial,sans-serif] lg:text-[110px] lg:leading-[80%] md:text-[80px] sm:text-[60px] sm:leading-[90%]">
+              <em className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">Track</em> everything
+            </h2>
+            <div className="max-w-[420px] mb-6 mx-auto md:mb-4">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif]">Sync all your finances.</p>
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0">
+                Connect all your accounts to see your finances in one place—easy to find, easy to understand.
+              </p>
+            </div>
+            <div className="inline-block relative rounded-lg overflow-hidden mt-6">
+              <div className="absolute w-full transition-opacity duration-1000 opacity-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                <div 
+                  className="w-full h-full absolute top-0 left-0 opacity-[0.12] blur-[8px] bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover animate-[borderTurn_2.5s_linear_infinite]"
+                ></div>
+                <div className="opacity-100">
+                  <div 
+                    className="w-full h-full absolute top-0 left-0 opacity-100 bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover animate-[borderTurn_2.5s_linear_infinite]"
+                  ></div>
+                </div>
+              </div>
+              <div className="absolute inset-0 rounded-lg transition-opacity duration-1000 opacity-100 pointer-events-none p-[0.06rem] leading-[100%]">
+                <div 
+                  className="w-full h-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-100 bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover animate-[borderTurnWithTranslate_2.5s_linear_infinite]"
+                ></div>
+              </div>
+              <a 
+                href="https://useorigin.com/products/spending" 
+                className="inline-flex gap-1 items-center text-white uppercase bg-white/10 rounded-lg px-[18px] py-3 font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline transition-colors duration-200 hover:bg-white/[0.18] justify-center"
+              >
+                <div>MORE ABOUT SPENDING</div>
+              </a>
+              <a 
+                href="https://useorigin.com/#" 
+                className="hidden z-[1] text-white tracking-[-0.01em] border border-white/10 rounded-[62.5rem] px-6 py-2 text-[0.88rem] leading-[1.42] no-underline relative"
+              >
+                <div className="z-[2] text-transparent bg-clip-text bg-gradient-to-b from-white/40 to-white font-medium relative">
+                  This isn't a button, it's magic
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-4 mt-[100px] lg:grid-cols-2 md:grid-cols-1 md:gap-[30px] md:mt-[70px]">
+          <div className="bg-[#2e2e2e00] rounded-2xl flex flex-col justify-between items-start gap-10 min-h-[700px] p-6 relative overflow-hidden lg:min-h-[600px] md:min-h-[600px] sm:min-h-[600px]">
+            <div className="flex justify-center items-center w-full h-full relative md:max-w-[390px] md:mx-auto">
+              <div className="z-[4] backdrop-blur-[24px] bg-black/[0.38] rounded-2xl flex-[0_auto] relative">
+                <img 
+                  src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bf6605b4df5f9a02f2489b_spend-this-month.png" 
+                  loading="lazy" 
+                  alt="spend-this-month" 
+                  className="z-[4] relative max-w-full inline-block"
+                />
+              </div>
+            </div>
+            <div className="z-[3] max-w-[310px] relative md:order-[-1]">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif]">Monitor your spending</p>
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0">
+                See every transaction, automatically categorized.
+              </p>
+            </div>
+            <img 
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68ade502cb28cdafcd93510c_Frame%201171277096.jpg" 
+              loading="lazy" 
+              alt="Frame 1171277096" 
+              className="z-[1] object-cover w-full h-full absolute inset-0"
+            />
+            <div className="z-[2] bg-gradient-to-t from-[#0f1011] to-[#0f101100] absolute inset-0 md:bg-gradient-to-b"></div>
+          </div>
+          <div className="bg-[#2e2e2e00] rounded-2xl flex flex-col justify-between items-start gap-10 min-h-[700px] p-6 relative overflow-hidden lg:min-h-[600px] md:min-h-[600px] sm:min-h-[600px]">
+            <div className="flex justify-center items-center w-full h-full relative md:max-w-[390px] md:mx-auto">
+              <div className="z-[4] backdrop-blur-[24px] bg-black/[0.38] rounded-2xl flex-[0_auto] relative">
+                <img 
+                  src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68c02b1aa2d9315689379726_budgetcard.png" 
+                  loading="lazy" 
+                  alt="budgetcard" 
+                  className="z-[4] relative max-w-full inline-block"
+                />
+              </div>
+            </div>
+            <div className="z-[3] max-w-[310px] relative md:order-[-1]">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif]">Build a budget</p>
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0">
+                AI sets up your budget and helps you track progress all month long.
+              </p>
+            </div>
+            <img 
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68ade4d51f31e1e9f347cf81_Frame%201171277095.jpg" 
+              loading="lazy" 
+              alt="Frame 1171277095" 
+              className="z-[1] object-cover w-full h-full absolute inset-0"
+            />
+            <div className="z-[2] bg-gradient-to-t from-[#0f1011] to-[#0f101100] absolute inset-0 md:bg-gradient-to-b"></div>
+          </div>
+          <div 
+            id="w-node-_292f6a7c-d6a0-2e88-6ce4-de79f3f3034d-0e0c77ed" 
+            className="bg-[#2e2e2e00] rounded-2xl flex flex-col justify-between items-start gap-10 min-h-[700px] p-6 relative overflow-hidden lg:col-span-2 lg:min-h-0 lg:pt-[42px] lg:pb-[42px] md:col-span-1 md:min-h-[600px] sm:min-h-[600px]"
+          >
+            <div className="flex justify-center items-center w-full h-full relative lg:max-w-[400px] lg:mx-auto md:max-w-[390px]">
+              <div className="z-[4] backdrop-blur-[24px] bg-black/[0.38] rounded-2xl flex-[0_auto] relative">
+                <img 
+                  src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bf64b1237dc852e9cbcdc0_upcoming-card-3.png" 
+                  loading="lazy" 
+                  alt="" 
+                  className="z-[4] relative max-w-full inline-block"
+                />
+              </div>
+            </div>
+            <div className="z-[3] max-w-[310px] relative md:order-[-1]">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif]">Cancel unwanted subscriptions</p>
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0">
+                Find, manage, and cancel subscriptions in seconds.
+              </p>
+            </div>
+            <img 
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68ade51d592c71c8975df4b7_Frame%2048100179.jpg" 
+              loading="lazy" 
+              alt="Frame 48100179" 
+              className="z-[1] object-cover w-full h-full absolute inset-0"
+            />
+            <div className="z-[2] bg-gradient-to-t from-[#0f1011] to-[#0f101100] absolute inset-0 md:bg-gradient-to-b"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/AskAnything.tsx
+
+```tsx
+import { useEffect, useRef, useState } from 'react';
+
+export default function AISection() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="ai-section">
+      <div className="intro px-8 py-[100px] md:py-[70px]">
+        <div className="site-wrapper relative z-[1] max-w-[1400px] mx-auto overflow-hidden md:overflow-visible">
+          <div
+            ref={sectionRef}
+            className="container relative z-[2] max-w-[1200px] mx-auto transition-opacity duration-700"
+            style={{ opacity: isVisible ? 1 : 0 }}
+          >
+            <div className="hero__wrapper text-center max-w-[980px] mx-auto">
+              <img
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68addfe5b5ebdbf6f5d59eaa_Union.svg"
+                loading="lazy"
+                alt="Union"
+                className="star mb-[50px] inline-block max-w-full animate-pulse"
+                style={{
+                  willChange: 'transform',
+                  transformStyle: 'preserve-3d'
+                }}
+              />
+              <h2 className="large-heading font-weight-normal font-[Lyondisplay] text-[80px] md:text-[55px] sm:text-[40px] leading-[1em] mb-6 text-white font-normal">
+                <span className="text-span font-[Lyondisplay_App]">
+                  <em className="text-italics italic font-light">Ask</em> anything
+                </span>
+              </h2>
+              <div className="hero__sub-wrapper max-w-[420px] mb-6 md:mb-4 mx-auto">
+                <p className="p-60 text-[#fff9] font-[Suisseintl] font-light block">
+                  Origin AI turns your questions into answers you can trust—with personalized advice, grounded in your data, and delivered instantly.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="ask-answer-container flex justify-center items-start max-w-none mt-[100px] md:mt-[70px]">
+            <div className="div-block-23 bg-transparent rounded-[24px]">
+              <div className="lottie-animation rounded-[24px] max-w-[640px] h-auto">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlnsXlink="http://www.w3.org/1999/xlink"
+                  viewBox="0 0 460 720"
+                  width="460"
+                  height="720"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="w-full h-full"
+                  style={{
+                    transform: 'translate3d(0px, 0px, 0px)',
+                    contentVisibility: 'visible'
+                  }}
+                >
+                  <use href="/extracted-icons/icon-31e125a700b5.svg#icon-31e125a700b5"></use>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="divider bg-[#ffffff1f] w-full h-[1px]"></div>
+      <div className="two-col-section py-[100px] px-8 md:py-[70px] md:px-4">
+        <div className="site-wrapper max-w-[1400px] mx-auto relative z-[1] overflow-hidden md:overflow-visible pb-0">
+          <div
+            className="_2-col-grid grid grid-cols-2 md:grid-cols-1 gap-4 md:gap-[30px] mt-0 transition-opacity duration-700"
+            style={{ opacity: isVisible ? 1 : 0 }}
+          >
+            <div className="section-ultra-gradients is-first relative flex justify-center items-start h-auto min-h-[700px] md:min-h-[600px] overflow-hidden z-[2] py-[90px] px-[60px] md:py-[60px] md:px-10">
+              <div className="ultra-gradient-wrapper absolute inset-0 bg-[#4b49aa] rounded-2xl flex justify-center items-start w-full h-full overflow-hidden text-[1vw] md:text-[1.3vh]">
+                <div className="main-shapes-wrapper absolute inset-0 w-full h-full" style={{ filter: 'blur(120px)' }}>
+                  <div
+                    className="shape-3 absolute bg-[#847dff] rounded-full w-[35em] h-[100em]"
+                    style={{
+                      top: '-19.8em',
+                      left: '-26em',
+                      right: '0',
+                      transform: 'translate3d(0vw, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(-180deg) skew(0deg, 0deg)',
+                      transformStyle: 'preserve-3d'
+                    }}
+                  ></div>
+                  <div className="shape-2 absolute bg-[#0f1011] rounded-full w-[25em] h-[40em] mx-auto top-[-20em] left-[-27.4em] right-0"></div>
+                  <div className="shape-1 absolute bg-[#0f1011] rounded-full w-[40em] h-[40em] mx-auto top-[-24.7em] left-0 right-0"></div>
+                </div>
+                <div className="blending-group-wrapper absolute inset-0 w-full h-full z-[1]" style={{ filter: 'blur(120px)', mixBlendMode: 'overlay' }}>
+                  <div className="shape-8 absolute bg-[#00b3dd] rounded-full w-[47em] h-[119em] mx-auto top-[-17.1em] left-[26.7em] right-0 rotate-[29deg]"></div>
+                  <div className="shape-9 absolute bg-[#dd90d8] rounded-full w-[30em] h-[119em] top-[-5.3em] right-[1.2em] rotate-[39deg]"></div>
+                  <div className="shape-4 absolute bg-[#847dff] rounded-full w-[65em] h-[40em] ml-auto top-[-11.3em] left-0 rotate-[40deg]"></div>
+                  <div className="shape-5 absolute bg-[#0f1011] rounded-full w-[30em] h-[30em] mx-auto top-[-21.7em] left-0 right-0"></div>
+                  <div className="shape-7 absolute bg-[#0f1011] rounded-full w-[20em] h-[13em] mx-auto top-[-4.1em] left-0 right-[-23.9em] rotate-[40deg]"></div>
+                  <div className="shape-6 absolute bg-[#d1c9ff] rounded-full w-[66em] h-[60em] ml-auto top-[-14.2em] right-[-25em] rotate-[60deg]"></div>
+                </div>
+              </div>
+              <div className="gradient-intro-wrapper relative z-[1] text-[#f5f5f7] flex flex-col justify-center items-center">
+                <div className="track__card-text-wrapper wider relative z-[3] max-w-[400px] flex flex-col justify-start items-center md:order-[-1]">
+                  <h3 className="text-center mt-0 mb-6 font-[Lyondisplay_App] text-[38px] md:text-[24px] font-light leading-[90%] text-white">
+                    <span className="text-italics italic">See</span> instant insights
+                  </h3>
+                  <p className="p-60 center text-[#fff9] font-[Suisseintl] font-light block text-center">
+                    Get clear answers and tailored insights on your portfolio, spending, and goals—in seconds.
+                  </p>
+                  <div className="lottie-animation m-t-40 mt-10 rounded-[24px] max-w-[640px] h-auto">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      xmlnsXlink="http://www.w3.org/1999/xlink"
+                      viewBox="0 0 434 390"
+                      width="434"
+                      height="390"
+                      preserveAspectRatio="xMidYMid meet"
+                      className="w-full h-full"
+                      style={{
+                        transform: 'translate3d(0px, 0px, 0px)',
+                        contentVisibility: 'visible'
+                      }}
+                    >
+                      <use href="/extracted-icons/icon-b10cb87f0db8.svg#icon-b10cb87f0db8"></use>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="section-ultra-gradients is-first relative flex justify-center items-start h-auto min-h-[700px] md:min-h-[600px] overflow-hidden z-[2] py-[90px] px-[60px] md:py-[60px] md:px-10">
+              <div className="ultra-gradient-wrapper absolute inset-0 bg-[#4b49aa] rounded-2xl flex justify-center items-start w-full h-full overflow-hidden text-[1vw] md:text-[1.3vh]">
+                <div className="main-shapes-wrapper absolute inset-0 w-full h-full" style={{ filter: 'blur(120px)' }}>
+                  <div
+                    className="shape-3b absolute bg-[#847dff] rounded-full w-[35em] h-[100em]"
+                    style={{
+                      top: '-19.8em',
+                      left: '-26em',
+                      right: '0',
+                      transform: 'translate3d(0vw, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(-180deg) skew(0deg, 0deg)',
+                      transformStyle: 'preserve-3d'
+                    }}
+                  ></div>
+                  <div className="shape-2b absolute bg-[#0f1011] rounded-full w-[25em] h-[40em] mx-auto top-[-20em] left-[-27.4em] right-0"></div>
+                  <div className="shape-1 absolute bg-[#0f1011] rounded-full w-[40em] h-[40em] mx-auto top-[-24.7em] left-0 right-0"></div>
+                </div>
+                <div className="blending-group-wrapper absolute inset-0 w-full h-full z-[1]" style={{ filter: 'blur(120px)', mixBlendMode: 'overlay' }}>
+                  <div className="shape-8 absolute bg-[#00b3dd] rounded-full w-[47em] h-[119em] mx-auto top-[-17.1em] left-[26.7em] right-0 rotate-[29deg]"></div>
+                  <div className="shape-9 absolute bg-[#dd90d8] rounded-full w-[30em] h-[119em] top-[-5.3em] right-[1.2em] rotate-[39deg]"></div>
+                  <div className="shape-4 absolute bg-[#847dff] rounded-full w-[65em] h-[40em] ml-auto top-[-11.3em] left-0 rotate-[40deg]"></div>
+                  <div className="shape-5 absolute bg-[#0f1011] rounded-full w-[30em] h-[30em] mx-auto top-[-21.7em] left-0 right-0"></div>
+                  <div className="shape-7 absolute bg-[#0f1011] rounded-full w-[20em] h-[13em] mx-auto top-[-4.1em] left-0 right-[-23.9em] rotate-[40deg]"></div>
+                  <div className="shape-6 absolute bg-[#d1c9ff] rounded-full w-[66em] h-[60em] ml-auto top-[-14.2em] right-[-25em] rotate-[60deg]"></div>
+                </div>
+              </div>
+              <div className="gradient-intro-wrapper relative z-[1] text-[#f5f5f7] flex flex-col justify-center items-center">
+                <div className="track__card-text-wrapper wider relative z-[3] max-w-[400px] flex flex-col justify-start items-center md:order-[-1]">
+                  <h3 className="text-center mt-0 mb-6 font-[Lyondisplay_App] text-[38px] md:text-[24px] font-light leading-[90%] text-white">
+                    <span className="text-italics italic">Unlock </span>deep recaps
+                  </h3>
+                  <p className="p-60 center text-[#fff9] font-[Suisseintl] font-light block text-center">
+                    Your financial life, summarized daily—stay in sync with the markets, the news, and your money.
+                  </p>
+                  <div className="lottie-animation m-t-40_recaps mt-10 rounded-[24px] w-[550px] md:w-[640px] sm:w-[375px] max-w-none h-auto">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      xmlnsXlink="http://www.w3.org/1999/xlink"
+                      viewBox="0 0 1200 1200"
+                      width="1200"
+                      height="1200"
+                      preserveAspectRatio="xMidYMid meet"
+                      className="w-full h-full"
+                      style={{
+                        transform: 'translate3d(0px, 0px, 0px)',
+                        contentVisibility: 'visible'
+                      }}
+                    >
+                      <use href="/extracted-icons/icon-e3f61d1cddc8.svg#icon-e3f61d1cddc8"></use>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/GrowMoney.tsx
+
+```tsx
+export default function GrowYourMoney() {
+  return (
+    <div className="py-0 px-8">
+      <div className="relative max-w-[1400px] mx-auto overflow-hidden">
+        <div className="max-w-[1200px] mx-auto relative z-[2]" style={{ opacity: 1 }}>
+          <div className="text-center max-w-[980px] mx-auto">
+            <h2 className="font-light text-[110px] leading-[80%] text-[#fafafa] mt-0 mb-6 font-['Lyondisplay',Arial,sans-serif] lg:text-[110px] lg:leading-[80%] md:text-[80px] md:leading-[90%] sm:text-[60px] sm:leading-[90%]">
+              <span className="italic font-['Lyondisplay_App',Georgia,sans-serif] font-light">Grow</span>
+              <span> your money</span>
+            </h2>
+            <div className="max-w-[420px] mb-4 mx-auto md:mb-4">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif]">Invest with intention.</p>
+              <p className="text-white/60 font-['Suisseintl',Arial,sans-serif] font-light block mb-0">
+                Monitor your portfolio in real time and dive deeper into every position with your AI advisor.
+              </p>
+            </div>
+            <div className="inline-block relative rounded-lg overflow-hidden mt-6">
+              <div className="pointer-events-none w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-100 transition-opacity duration-1000">
+                <div className="h-full w-full absolute top-0 left-0 opacity-[0.12] blur-[8px] bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover animate-[borderTurn_2.5s_linear_infinite]"></div>
+                <div className="h-full w-full absolute top-0 left-0 opacity-100">
+                  <div className="h-full w-full absolute top-0 left-0 bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover animate-[borderTurn_2.5s_linear_infinite]"></div>
+                </div>
+              </div>
+              <div className="absolute top-0 left-0 inset-0 pointer-events-none rounded-lg p-[0.06rem] leading-[100%] opacity-100 transition-opacity duration-1000">
+                <div className="w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-100 bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover animate-[borderTurnWithTranslate_2.5s_linear_infinite]"></div>
+              </div>
+              <a 
+                href="https://useorigin.com/products/investing" 
+                className="inline-flex gap-1 text-white bg-white/10 rounded-lg px-[18px] py-3 font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline uppercase transition-colors duration-200 hover:bg-white/[0.18]"
+              >
+                <div>MORE ABOUT INVESTING</div>
+              </a>
+              <a 
+                href="https://useorigin.com/#" 
+                className="hidden relative z-[1] text-white text-[0.88rem] leading-[1.42] tracking-[-0.01em] border border-white/10 rounded-[62.5rem] px-6 py-2 no-underline"
+              >
+                <div className="relative z-[2] text-transparent bg-gradient-to-b from-white/40 to-white bg-clip-text font-medium">
+                  This isn't a button, it's magic
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @keyframes borderTurn {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes borderTurnWithTranslate {
+          0% { transform: translate(-50%, -50%) rotate(0deg); }
+          100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+      `}</style>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/InvestmentPerformance.tsx
+
+```tsx
+export default function Component() {
+  return (
+    <div className="py-[100px] px-8 lg:py-[70px] max-[479px]:py-[70px] max-[479px]:px-4">
+      <div className="relative z-[1] max-w-[1400px] mx-auto pb-0 overflow-visible">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-[30px] lg:gap-4 opacity-100" style={{ opacity: 0 }}>
+          {/* Card 1 */}
+          <div className="relative flex flex-col justify-start items-center text-center bg-transparent lg:bg-gradient-to-br lg:from-[#2b2b2c] lg:to-[#131313] rounded-2xl min-h-[500px] lg:min-h-[600px] xl:min-h-[700px] p-10 lg:p-[62px] xl:p-[90px] gap-10 overflow-hidden">
+            <div className="relative z-[3] max-w-[400px] flex flex-col justify-start items-center order-[-1] md:order-none">
+              <h3 className="text-center mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[22px] md:text-[38px] font-light leading-[90%] text-white">
+                <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">Monitor</span> investment performance
+              </h3>
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-[13px] md:text-base text-[#fff9] font-light block">
+                From 401(k)s to crypto, track the latest activity across your entire portfolio and compare performance to major indices.
+              </p>
+              <img 
+                alt="" 
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bf62637b5f6813a3d48c56_portfolio-performance.png" 
+                loading="lazy" 
+                className="mt-10"
+                draggable="false"
+              />
+            </div>
+          </div>
+
+          {/* Card 2 */}
+          <div className="relative flex flex-col justify-start items-center text-center bg-transparent lg:bg-gradient-to-br lg:from-[#2b2b2c] lg:to-[#131313] rounded-2xl min-h-[500px] lg:min-h-[600px] xl:min-h-[700px] p-10 lg:p-[62px] xl:p-[90px] gap-10 overflow-hidden">
+            <div className="relative z-[3] max-w-[400px] flex flex-col justify-start items-center order-[-1] md:order-none">
+              <h3 className="text-center mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[22px] md:text-[38px] font-light leading-[90%] text-white">
+                <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">Visualize</span> your entire allocation
+              </h3>
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-[13px] md:text-base text-[#fff9] font-light block">
+                Know where your money is and whether it matches your goals with a personalized risk profile.
+              </p>
+              <img 
+                alt="3_Card_" 
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acccfaa258c2a8cbe1b4e8_3_Card_.png" 
+                loading="lazy" 
+                className="mt-10"
+                draggable="false"
+              />
+            </div>
+          </div>
+
+          {/* Card 3 */}
+          <div className="relative flex flex-col justify-start items-center text-center bg-transparent lg:bg-gradient-to-br lg:from-[#2b2b2c] lg:to-[#131313] rounded-2xl min-h-[500px] lg:min-h-[600px] xl:min-h-[700px] p-10 lg:p-[62px] xl:p-[90px] gap-10 overflow-hidden">
+            <div className="relative z-[3] max-w-[400px] flex flex-col justify-start items-center order-[-1] md:order-none">
+              <h3 className="text-center mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[22px] md:text-[38px] font-light leading-[90%] text-white">
+                <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">Dive</span> into any position
+              </h3>
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-[13px] md:text-base text-[#fff9] font-light block">
+                From individual stocks to ETFs, get real-time performance, key financials, and personalized insights for every holding.
+              </p>
+              <img 
+                alt="5_Card_" 
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acccfae513691732224781_5_Card_.png" 
+                loading="lazy" 
+                className="mt-10"
+                draggable="false"
+              />
+            </div>
+          </div>
+
+          {/* Card 4 */}
+          <div className="relative flex flex-col justify-start items-center text-center bg-transparent lg:bg-gradient-to-br lg:from-[#2b2b2c] lg:to-[#131313] rounded-2xl min-h-[500px] lg:min-h-[600px] xl:min-h-[700px] p-10 lg:p-[62px] xl:p-[90px] gap-10 overflow-hidden">
+            <div className="relative z-[3] max-w-[400px] flex flex-col justify-start items-center order-[-1] md:order-none">
+              <h3 className="text-center mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[22px] md:text-[38px] font-light leading-[90%] text-white">
+                <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">Track</span> what's next
+              </h3>
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-[13px] md:text-base text-[#fff9] font-light block">
+                Explore the market, add assets to your watchlist, and stay ahead with news and AI insights.
+              </p>
+              <img 
+                loading="lazy" 
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68b7555efe58911d1050d3e4_1b7239eb1b5f8e3b968aebdff411859a_6_Card_.svg" 
+                alt="6_Card_" 
+                className="mt-10"
+                draggable="false"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/ForecastFuture.tsx
+
+```tsx
+export default function ForecastSection() {
+  return (
+    <div className="pt-0 px-8 lg:px-32" style={{ opacity: 0 }}>
+      <div className="max-w-[1400px] mx-auto rounded-2xl overflow-hidden bg-gradient-to-b from-[#0f1011] via-[#131d27] via-[18%] via-[#1a4788] via-[37%] to-[#408ac1] to-[69%] py-[100px] px-[5%] lg:py-[100px] md:py-[70px] md:px-[50px] sm:px-6">
+        <div className="relative z-[2] max-w-[1200px] mx-auto" style={{ opacity: 0 }}>
+          <div className="text-center max-w-[1020px] mx-auto">
+            <h1 className="mt-0 mb-6 md:mb-4 font-['Lyondisplay_App',Georgia,sans-serif] text-[96px] md:text-[60px] sm:text-[40px] font-light leading-[90%] text-white">
+              <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">
+                Forecast
+              </span>
+              <span> your future</span>
+            </h1>
+            <div className="max-w-[420px] mb-6 md:mb-4 mx-auto">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-white/60 font-light block">
+                Model scenarios—from market shifts to life goals—and see how your money could grow over time.
+              </p>
+              <div className="relative inline-block rounded-lg overflow-hidden mt-6">
+                <div className="opacity-100 w-full transition-opacity duration-1000 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                  <div className="opacity-[0.12] blur-[8px] w-full h-full absolute top-0 left-0 animate-[borderTurn_2.5s_linear_infinite] bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover"></div>
+                  <div className="opacity-100">
+                    <div className="opacity-100 w-full h-full absolute top-0 left-0 animate-[borderTurn_2.5s_linear_infinite] bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover"></div>
+                  </div>
+                </div>
+                <div className="opacity-100 rounded-lg w-full p-[0.06rem] leading-[100%] transition-opacity duration-1000 absolute top-0 left-0 pointer-events-none [content:''] [inset:0px] [mask:linear-gradient(rgb(255,255,255)_0px,rgb(255,255,255)_0px)_content-box_exclude,linear-gradient(rgb(255,255,255)_0px,rgb(255,255,255)_0px)]">
+                  <div className="w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-[borderTurnWithTranslate_2.5s_linear_infinite] bg-[conic-gradient(rgba(255,255,255,0.5)_0deg,rgba(255,255,255,0)_60deg,rgba(255,255,255,0)_310deg,rgba(255,255,255,0.5)_360deg)] bg-center bg-no-repeat bg-cover opacity-100"></div>
+                </div>
+                <a
+                  href="https://useorigin.com/products/forecasting"
+                  className="inline-flex gap-1 text-white bg-white/10 rounded-lg py-3 px-[18px] font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline uppercase transition-colors duration-200 hover:bg-white/[0.18]"
+                >
+                  <div>MORE ABOUT FORECASTING</div>
+                </a>
+                <a
+                  href="https://useorigin.com/#"
+                  className="hidden relative z-[1] text-white tracking-[-0.01em] border border-white/10 rounded-[62.5rem] py-2 px-6 text-[0.88rem] leading-[1.42] no-underline"
+                >
+                  <div className="relative z-[2] text-transparent bg-clip-text bg-gradient-to-b from-white/40 to-white font-medium">
+                    This isn't a button, it's magic
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div className="relative z-[5] backdrop-blur-[24px] bg-black/[0.38] bg-gradient-to-b from-white/[0.12] to-transparent rounded-2xl sm:rounded-[2px] mt-[60px] sm:mt-0">
+              <img
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bf0eadb29fee35c002ae8c_forecast-home.png"
+                loading="lazy"
+                alt=""
+                className="align-middle max-w-full inline-block select-none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @keyframes borderTurn {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+        @keyframes borderTurnWithTranslate {
+          0% {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          100% {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/ManageMoneyTogether.tsx
+
+```tsx
+export default function ManageMoneySection() {
+  return (
+    <div className="relative flex items-center justify-center h-[1200px] px-8 overflow-hidden bg-[#0f1011] lg:h-[800px] max-[479px]:h-auto max-[479px]:px-4">
+      <div className="relative z-10 max-w-[1400px] mx-auto pb-0 overflow-visible">
+        <div className="relative z-10 text-center max-w-[500px] mx-auto top-0">
+          <h3 className="mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[38px] font-light leading-[90%] text-center text-white">
+            <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">
+              Manage
+            </span>{" "}
+            money together
+          </h3>
+          <p className="block mb-0 font-['Suisseintl',Arial,sans-serif] text-white/60 font-light">
+            Create a shared intelligent home for your finances. <br />
+            Add your partner for free.
+          </p>
+          <img
+            src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd078571a5d311d25fee7_manage.svg"
+            loading="lazy"
+            alt="manage"
+            className="mt-10"
+            draggable="false"
+          />
+        </div>
+      </div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <img
+          src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd2db507fa7c358f3bf43_Group%2048100208.avif"
+          loading="lazy"
+          data-w-id="4da89c7e-4377-1788-4f9d-d4cf5dab7bd5"
+          alt="Group 48100208"
+          className="w-[840px] min-w-0 max-w-none min-h-0 static inset-0 max-[479px]:w-[540px]"
+          draggable="false"
+          style={{
+            willChange: "transform",
+            transform:
+              "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)",
+            transformStyle: "preserve-3d",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/Testimonials.tsx
+
+```tsx
+import { useState } from 'react';
+
+export default function TestimonialSlider() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const testimonials = [
+    {
+      text: "Origin is a one-stop shop for everything financial in your life.",
+      author: "SARAH W.",
+      bgClass: "_1"
+    },
+    {
+      text: "I was able to invite my partner to Origin in just a few clicks, and now we can easily track our spending and savings goals together.",
+      author: "ANDREW P.",
+      bgClass: "_2"
+    },
+    {
+      text: "Origin makes spend tracking so easy and simple. It's so nice to see my net worth and all my finances in one centralized place.",
+      author: "SONIA H.",
+      bgClass: "_3"
+    },
+    {
+      text: "All my accounts can connect and everything is accurate and up to date. I love being able to add my partner and work together.",
+      author: "ALEX C.",
+      bgClass: "_4"
+    }
+  ];
+
+  const handlePrev = () => {
+    setCurrentSlide((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentSlide((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+  };
+
+  const getVisibleCards = () => {
+    const cards = [];
+    for (let i = 0; i < 3; i++) {
+      const index = (currentSlide + i) % testimonials.length;
+      cards.push(testimonials[index]);
+    }
+    return cards;
+  };
+
+  return (
+    <div data-wf--testimonial-slider--variant="padding-block---0" className="relative z-10 py-[100px] px-8 overflow-hidden lg:py-[70px] md:px-4">
+      <div className="max-w-[1400px] mx-auto relative">
+        <div className="text-center max-w-[980px] mx-auto">
+          <h3 className="text-center mt-0 mb-[100px] font-['Lyondisplay_App',Georgia,sans-serif] text-[38px] font-light leading-[90%] lg:mb-[70px]">
+            <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">Read</span> what people say
+          </h3>
+        </div>
+        
+        <div id="testimonial-slider" className="relative flex pb-20 overflow-hidden">
+          <div className="w-full overflow-hidden mx-[-15px]">
+            <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * (100 / 3)}%)` }}>
+              {testimonials.map((testimonial, index) => (
+                <div key={index} className="px-[15px] flex-shrink-0 w-full md:w-1/2 lg:w-1/3" style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className={`quote-card text-center bg-[#cacaca] rounded-[30px] flex flex-col justify-between items-center min-h-[440px] p-8 h-full ${
+                    testimonial.bgClass === '_1' ? 'bg-[url(https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd528c25e85a31ee91cea_aea62ac5e3b1a484ce8af496bc9356fd_Frame%201171277260.png)] bg-center bg-no-repeat bg-cover' :
+                    testimonial.bgClass === '_2' ? 'bg-[url(https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd528eff05fd8f147b257_Frame%201171277261.png)] bg-center bg-no-repeat bg-cover' :
+                    testimonial.bgClass === '_3' ? 'bg-[url(https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd528532db4e79e21bd27_666b21044c70f1d6377cef513b8b46f8_Frame%201171277262.png)] bg-[0_0] bg-no-repeat bg-cover' :
+                    'bg-[url(https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd5283e22423f13fa59a3_Frame%201171277263.png)] bg-[0_0] bg-auto'
+                  }`}>
+                    <div className="flex flex-col justify-start items-center min-h-[370px]">
+                      <img 
+                        loading="lazy" 
+                        src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd3d1459c4533e7d4649a_stars.svg" 
+                        alt="stars" 
+                        className="w-[90px] mb-5 md:mb-10 mx-auto"
+                      />
+                      <div className="flex-1 flex items-center mb-5 font-['Suisseintl',Arial,sans-serif] text-lg font-light leading-[150%]">
+                        <div className="quote-card__text_div">{testimonial.text}</div>
+                      </div>
+                      <div className="tracking-[2px] text-[11px] uppercase">{testimonial.author}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          <button 
+            className="slick-arrow absolute bottom-0 bg-white/20 w-[45px] h-[45px] flex justify-center items-center rounded-full z-[9] transition-all duration-200 ease-in-out -translate-x-1/2 left-[calc(50%-30px)] hover:bg-white"
+            type="button"
+            onClick={handlePrev}
+          >
+            <img 
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68c055d0349d06a4b26ff489_chevron-left.svg" 
+              alt="Arrow image" 
+              className="w-7"
+            />
+          </button>
+          
+          <button 
+            className="slick-arrow absolute bottom-0 bg-white/20 w-[45px] h-[45px] flex justify-center items-center rounded-full z-[9] transition-all duration-200 ease-in-out -translate-x-1/2 left-[calc(50%+30px)] hover:bg-white"
+            type="button"
+            onClick={handleNext}
+          >
+            <img 
+              src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68c055d0db5392b4ab1a0df0_chevron-right.svg" 
+              alt="Arrow image" 
+              className="w-7"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/WhatsNew.tsx
+
+```tsx
+import { useEffect, useRef } from 'react';
+
+export default function UpdatesSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (containerRef.current) {
+      const timer = setTimeout(() => {
+        if (containerRef.current) {
+          containerRef.current.style.opacity = '1';
+          containerRef.current.style.transition = 'opacity 0.6s ease-in-out';
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  return (
+    <div className="py-[100px] px-8 relative z-[4] max-[767px]:py-[70px] max-[479px]:px-4">
+      <div className="relative max-w-[1400px] mx-auto block overflow-visible">
+        <div 
+          ref={containerRef}
+          className="relative z-[2] max-w-[1200px] mx-auto" 
+          style={{ opacity: 0 }}
+        >
+          <div className="text-center max-w-[980px] mx-auto">
+            <h3 className="text-center mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[38px] font-light leading-[90%]">
+              <span className="font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">
+                Discover
+              </span>{' '}
+              what's new
+            </h3>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-3 gap-4 mt-[100px] max-[991px]:grid-cols-1 max-[767px]:gap-[30px] max-[767px]:mt-[70px]">
+          <div className="text-left bg-gradient-to-br from-[#2b2b2c] to-[#131313] rounded-2xl flex flex-col justify-start items-start h-full min-h-0 p-8 relative overflow-hidden gap-10 max-[991px]:bg-transparent max-[767px]:justify-center max-[767px]:items-start max-[767px]:min-h-[320px] max-[767px]:pt-10 max-[767px]:pb-10 max-[479px]:p-[30px]">
+            <div className="text-[rgba(255,255,255,0.45)] tracking-[2px] uppercase font-['Roboto_Mono',sans-serif] text-[11px] leading-[140%]">
+              Launch deep dive
+            </div>
+            <div className="flex-1 flex items-center mb-5 font-['Suisseintl',Arial,sans-serif] text-lg font-light leading-[150%]">
+              Introducing The First AI Financial Advisor with Full-Context Reasoning Regulated by the SEC
+              <br />
+            </div>
+            <a 
+              href="https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor" 
+              className="inline-flex gap-1 text-white bg-[rgba(255,255,255,0.1)] rounded-lg px-[18px] py-3 font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline uppercase transition-colors duration-200 hover:bg-[rgba(255,255,255,0.18)]"
+            >
+              <div>Read more</div>
+            </a>
+          </div>
+
+          <div className="text-left bg-gradient-to-br from-[#2b2b2c] to-[#131313] rounded-2xl flex flex-col justify-start items-start h-full min-h-0 p-8 relative overflow-hidden gap-10 max-[991px]:bg-transparent max-[767px]:justify-center max-[767px]:items-start max-[767px]:min-h-[320px] max-[767px]:pt-10 max-[767px]:pb-10 max-[479px]:p-[30px]">
+            <div className="text-[rgba(255,255,255,0.45)] tracking-[2px] uppercase font-['Roboto_Mono',sans-serif] text-[11px] leading-[140%]">
+              Technical overview
+            </div>
+            <div className="flex-1 flex items-center mb-5 font-['Suisseintl',Arial,sans-serif] text-lg font-light leading-[150%]">
+              How We Built the First AI Financial Advisor with Full-Context Reasoning Regulated by the SEC
+              <br />
+            </div>
+            <a 
+              href="https://useorigin.com/resources/blog/technical-overview" 
+              className="inline-flex gap-1 text-white bg-[rgba(255,255,255,0.1)] rounded-lg px-[18px] py-3 font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline uppercase transition-colors duration-200 hover:bg-[rgba(255,255,255,0.18)]"
+            >
+              <div>Read more</div>
+            </a>
+          </div>
+
+          <div className="text-left bg-gradient-to-br from-[#2b2b2c] to-[#131313] rounded-2xl flex flex-col justify-start items-start h-full min-h-0 p-8 relative overflow-hidden gap-10 max-[991px]:bg-transparent max-[767px]:justify-center max-[767px]:items-start max-[767px]:min-h-[320px] max-[767px]:pt-10 max-[767px]:pb-10 max-[479px]:p-[30px]">
+            <div className="text-[rgba(255,255,255,0.45)] tracking-[2px] uppercase font-['Roboto_Mono',sans-serif] text-[11px] leading-[140%]">
+              PRODUCT&nbsp;UPDATE
+            </div>
+            <div className="flex-1 flex items-center mb-5 font-['Suisseintl',Arial,sans-serif] text-lg font-light leading-[150%]">
+              Origin Launches AI Budget Builder: A Smarter, Simpler Way to Take Control of Your Money
+            </div>
+            <a 
+              href="https://useorigin.com/resources/blog/origin-launches-ai-budget-builder" 
+              className="inline-flex gap-1 text-white bg-[rgba(255,255,255,0.1)] rounded-lg px-[18px] py-3 font-['Roboto_Mono',sans-serif] text-xs font-medium no-underline uppercase transition-colors duration-200 hover:bg-[rgba(255,255,255,0.18)]"
+            >
+              <div>read more</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/DownloadCta.tsx
+
+```tsx
+export default function FooterHero() {
+  return (
+    <div 
+      data-wf--bottom-hero-section---footer--variant="base" 
+      className="relative hero footer-hero"
+    >
+      <img
+        src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd82646629c5e94323829_Group%2048100209.avif"
+        loading="lazy"
+        alt="Group 48100209"
+        className="absolute inset-0 w-full h-full object-cover footer-hero-bg-image"
+      />
+      <div className="site-wrapper__hero site-wrapper__hero__footer flex flex-col justify-center items-center pt-[17vh] pb-0 px-[100px] min-h-screen w-full mx-auto relative z-10 bg-gradient-to-b from-transparent to-[#0f1011]">
+        <div className="container max-w-[1200px] mx-auto relative z-[2] opacity-0 animate-[fadeIn_0.6s_ease-in-out_forwards]">
+          <div className="div-block-28 flex justify-center items-start">
+            <div className="promobar flex justify-center items-center h-auto mb-6 py-[5px] px-[10px] rounded-lg bg-gradient-to-r from-[#d7f5ff] to-[#d7f5ff]">
+              <p className="smalltext _100dark text-[#017494] uppercase font-['Roboto_Mono',sans-serif] text-[12px] leading-[135%] font-medium tracking-[0.25px]">
+                $1 for 1 year — limited time
+              </p>
+            </div>
+          </div>
+          <div className="hero__wrapper text-center max-w-[980px] mx-auto">
+            <h1 className="mt-0 mb-6 font-['Lyondisplay_App',Georgia,sans-serif] text-[96px] md:text-[80px] sm:text-[60px] xs:text-[40px] font-light leading-[90%] text-white">
+              <span className="text-italics font-['Lyondisplay_App',Georgia,sans-serif] italic font-light">
+                Download
+              </span>{' '}
+              Origin
+            </h1>
+            <div className="hero__sub-wrapper max-w-[420px] mb-6 mx-auto md:mb-4">
+              <p className="mb-0 font-['Suisseintl',Arial,sans-serif] text-white">
+                Join 100k+ users for only $1 for 1 year.
+              </p>
+            </div>
+            <a
+              href="https://app.useorigin.com/sign-up/dtc"
+              className="button nav inline-flex items-center justify-center gap-1 text-black bg-white rounded-lg py-3 px-[18px] font-['Roboto_Mono',sans-serif] text-[12px] font-medium no-underline uppercase transition-colors duration-200 hover:bg-[#ffffffdb] w-auto"
+            >
+              <div className="text-block-2 tracking-[0.25px]">Get started</div>
+              <img
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acbf05f9c3214369b19570_ArrowRight.svg"
+                loading="lazy"
+                alt="ArrowRight"
+                className="button-icon w-[15px]"
+              />
+            </a>
+            <div className="hero__sub-wrapper_pad max-w-[420px] my-6 mx-auto md:mb-0">
+              <img
+                src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd7a5e5cde3d99e192e5e_Group%2048099590.svg"
+                loading="lazy"
+                alt="certificate-img"
+                className="m-b-40 mb-10"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="footer-hero-mobile-block flex flex-row justify-center items-start h-auto mt-auto mx-12 relative md:mt-12 md:max-w-[80%]">
+          <img
+            src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd7c24626801554c0de6c_Device%2013PM.avif"
+            loading="lazy"
+            width="432"
+            alt="Device 13PM"
+            className="footer-hero-mobile block"
+          />
+          <div className="footer-hero-gredient absolute bottom-0 left-0 right-0 h-[80%] bg-gradient-to-b from-transparent to-[#0f1011]"></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### components/useorigin-com/components/Footer.tsx
+
+```tsx
+import React, { useState } from 'react';
+
+export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formError, setFormError] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      setFormSubmitted(true);
+      setFormError(false);
+    } else {
+      setFormError(true);
+    }
+  };
+
+  return (
+    <div className="footer relative z-[4] overflow-hidden pt-8 px-8 md:px-4">
+      <div className="site-wrapper footer-site-wrapper max-w-[1400px] mx-auto pb-6 block relative overflow-hidden">
+        <div className="footer__wrapper flex flex-wrap justify-between gap-[60px] md:gap-[30px]">
+          <div className="div-block-3 flex-1 max-w-[400px] md:flex-initial">
+            <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+              The Gist
+            </p>
+            <p className="text-60 ask-fine-text text-white/60 font-light text-xs leading-[141%] mt-3 mb-0">
+              Sign up for our newsletter to get actionable insights about your next money moves, right to your inbox.
+            </p>
+            <div className="form-block w-form mt-3">
+              <form
+                id="email-form"
+                name="email-form"
+                data-name="Email Form"
+                method="get"
+                className="form relative"
+                data-wf-page-id="68acbc096b672f730e0c77ed"
+                data-wf-element-id="f6ed3103-e410-ff6e-ae19-28bef7c0ced2"
+                aria-label="Email Form"
+                onSubmit={handleSubmit}
+              >
+                <input
+                  className="text-field w-input text-[#fafafa] bg-black bg-gradient-to-b from-[#131313] to-[#222] border border-black rounded-lg h-[52px] pl-[22px] font-light mb-0 w-full block align-middle appearance-none outline-none shadow-none"
+                  maxLength={256}
+                  name="Email"
+                  data-name="Email"
+                  placeholder="Enter your email"
+                  type="email"
+                  id="Email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <input
+                  type="submit"
+                  data-wait="Please wait..."
+                  className="newsletter__button w-button bg-transparent bg-[url('https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acd9870cd6bd06f59452e5_Vector.svg')] bg-center bg-no-repeat bg-auto w-[50px] absolute inset-y-0 right-0 cursor-pointer border-0"
+                  value=""
+                />
+              </form>
+              <div
+                className={`w-form-done text-center bg-[#ddd] p-5 ${formSubmitted ? 'block' : 'hidden'}`}
+                tabIndex={-1}
+                role="region"
+                aria-label="Email Form success"
+              >
+                <div>Thank you! Your submission has been received!</div>
+              </div>
+              <div
+                className={`w-form-fail bg-[#ffdede] mt-2.5 p-2.5 ${formError ? 'block' : 'hidden'}`}
+                tabIndex={-1}
+                role="region"
+                aria-label="Email Form failure"
+              >
+                <div>Oops! Something went wrong while submitting the form.</div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="div-block-4 flex flex-col min-w-[100px] md:flex-initial md:w-full">
+            <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+              Products
+            </p>
+            <a href="https://useorigin.com/products/investing" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Investing
+            </a>
+            <a href="https://useorigin.com/products/spending" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Spending
+            </a>
+            <a href="https://useorigin.com/products/forecasting" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Forecasting
+            </a>
+            <a href="https://useorigin.com/couples" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Couples
+            </a>
+            <a href="https://useorigin.com/resources" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Resources
+            </a>
+          </div>
+          
+          <div className="div-block-4 flex flex-col min-w-[100px] md:flex-initial md:w-full">
+            <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+              For Employers
+            </p>
+            <a href="https://useorigin.com/employers/demo" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Get a demo
+            </a>
+            <a href="https://useorigin.com/employers" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Employers
+            </a>
+          </div>
+          
+          <div className="div-block-4 flex flex-col min-w-[100px] md:flex-initial md:w-full">
+            <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+              Resources
+            </p>
+            <a href="https://useorigin.com/company" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Company
+            </a>
+            <a href="https://ats.rippling.com/useorigin/jobs" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Careers
+            </a>
+            <div className="link text-white/60 font-light text-xs no-underline">
+              <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                (opens a different website in new window)
+              </div>
+              <a href="https://useoriginsupport.zendesk.com/hc/en-us" target="_blank" rel="noopener noreferrer" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+                Help Center
+              </a>
+            </div>
+            <a href="https://useorigin.com/legal" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+              Legal
+            </a>
+          </div>
+          
+          <div className="div-block-5 flex-1">
+            <div className="footer__right-group mb-6">
+              <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+                Download the Origin App
+              </p>
+              <div className="div-block-6 flex flex-wrap justify-start items-center mt-3 gap-3">
+                <a href="https://apps.apple.com/us/app/origin-financial/id1637693312" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Download Origin on the App Store (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdab7ac689f715a5f7ab8_Group%2048100210.svg" loading="lazy" alt="Group 48100210" className="max-w-full inline-block align-middle" />
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.useorigin.employee.android" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Download Origin on the Play Store (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdab78f3adff17297216d_Group%2048099302.svg" loading="lazy" alt="Group 48099302" className="max-w-full inline-block align-middle" />
+                </a>
+              </div>
+            </div>
+            
+            <div className="footer__right-group mb-6">
+              <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+                Download the desktop app
+              </p>
+              <div className="div-block-6 flex flex-wrap justify-start items-center mt-3 gap-3">
+                <a href="https://mac.useorigin.com/download?_gl=1*15qqyv6*_gcl_au*MjEwMzg3MDk5Ny4xNzU2OTk0MTg4" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Download Origin for Mac (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdab7b486ec00160c181f_Group%2048100211.svg" loading="lazy" alt="Group 48100211" className="max-w-full inline-block align-middle" />
+                </a>
+              </div>
+              <p className="text-60 ask-fine-text text-white/60 font-light text-xs leading-[141%] mt-3 mb-0">
+                macOS Catalina 10.15 or higher is recommended
+              </p>
+            </div>
+            
+            <div className="footer__right-group mb-6">
+              <p className="text-60 ask-fine-text white text-white font-light text-xs leading-[141%] mt-3 mb-0">
+                Follow us
+              </p>
+              <div className="div-block-6 flex flex-wrap justify-start items-center mt-3 gap-3">
+                <a href="https://x.com/useorigin" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Follow Origin on X (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdab7c041fa9d7c650843_Group%2048099570.svg" loading="lazy" alt="Group 48099570" className="max-w-full inline-block align-middle" />
+                </a>
+                <a href="https://www.linkedin.com/company/origin-financialsf/" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Follow Origin on LinkedIn (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdab77d5044272816ea2e_Group%2048099572.svg" loading="lazy" alt="Group 48099572" className="max-w-full inline-block align-middle" />
+                </a>
+                <a href="https://www.instagram.com/use.origin/" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Follow Origin on Instagram (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdab71a7e9076acceea95_Group%2048099573.svg" loading="lazy" alt="Group 48099573" className="social-icon w-5 h-5 max-w-full inline-block align-middle" />
+                </a>
+                <a href="https://www.reddit.com/r/OriginFinancial/" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Follow Origin on Reddit (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bbf510d7a2b59d4154649c_4e42136e1806a05ccfe833acf4b5caa3_reddit-black.svg" loading="lazy" alt="reddit-black" className="social-icon w-5 h-5 max-w-full inline-block align-middle" />
+                </a>
+                <a href="https://www.youtube.com/@useorigin" target="_blank" rel="noopener noreferrer" className="link-block w-inline-block max-w-full inline-flex justify-center items-center bg-gradient-to-b from-[#131313] to-[#222] rounded-lg p-[13px]">
+                  <div className="sr-only absolute w-px h-px m-[-1px] inline overflow-hidden z-[-1]">
+                    Subscribe to Origin on YouTube (opens in new window)
+                  </div>
+                  <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68bbf5100853112c1181b5ca_788807342cfb6119775fc31ae4dc7660_youtube-black.svg" loading="lazy" alt="youtube-black" className="social-icon w-5 h-5 max-w-full inline-block align-middle" />
+                </a>
+              </div>
+            </div>
+            
+            <div className="footer__right-group mb-6">
+              <div className="div-block-6 flex flex-wrap justify-start items-center mt-3 gap-3">
+                <a href="https://app.useorigin.com/authentication/login" target="_blank" rel="noopener noreferrer" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+                  Log In
+                </a>
+                <a href="https://app.useorigin.com/sign-up" target="_blank" rel="noopener noreferrer" className="link text-white/60 font-light text-xs no-underline transition-all duration-200 ease-[cubic-bezier(0.455,0.03,0.515,0.955)] hover:text-white">
+                  Get Started
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <a href="https://useorigin.com/" aria-current="page" className="w-inline-block w--current max-w-full inline-block">
+            <img src="https://cdn.prod.website-files.com/68acbc076b672f730e0c77b9/68acdb766e599845a105d124_Group%2048099246.svg" loading="lazy" alt="Group 48099246" className="max-w-full inline-block align-middle" />
+          </a>
+          <div className="line-divider bg-white/[0.14] max-w-[1400px] h-px my-6 mx-auto"></div>
+          <div className="xsmalltext text-white/[0.38] uppercase text-[10px] leading-[135%]">
+            ©2025 Blend Financial Inc. dba Origin Financial. Blend Financial Inc. DBA Origin Financial is not affiliated with Origin Bancorp. Origin is an online service providing legal forms and information. Origin is not a law firm, and Origin does not provide legal advice.<br /><br />
+            Origin's app was named 'Best Budgeting App' by Forbes Magazine in July 2024, reflecting its user experience and features. No compensation was given or received for this award. This award is unrelated to Origin's investment advisory services.<br /><br />
+            Investment advisory services are offered through Origin Investment Advisory LLC, a Registered Investment Advisor registered with the U.S. Securities and Exchange Commission and a wholly-owned subsidiary of Blend Financial Inc. DBA Origin Financial. All investments involve the risk of loss and the past performance of a security or a financial product does not guarantee future results or returns. You should consult your legal, tax, or financial advisors before making any financial decisions. This material is not intended as a recommendation, offer, or solicitation to purchase or sell securities, open a brokerage account, or engage in any investment strategy. For additional important risks, disclosures, and information, please visit https://www.useorigin.com/legal. Origin investment accounts have 0.00% expense ratios. Expenses charged by our custodian, DriveWealth, may still apply to Origin investment accounts. A list of all possible fees charged by our custodian is presented as part of the account opening process.<br /><br />
+            Blend Financial Inc. DBA Origin Financial and its affiliated entities (collectively, "Origin") are not banks, and Origin is not an FDIC-insured depository institution. &nbsp;The Cash Management Account (the "Account") is not a checking or savings account. &nbsp;The Account is offered within the Origin application, through a sweep arrangement with DriveWealth LLC, utilizing DriveWealth's program banks (each, a "Program Bank", and together, the "Program Banks"). &nbsp;Balances associated with the Account are held by the Program Banks and protected by the FDIC's insurance coverage up to the maximum deposit insurance limits through the applicable Program Bank. &nbsp;The Account is not offered by Origin Investment Advisory LLC and is not an investment advisory service. The Cash Management Account (APY) is 4.52% as of June 23, 2025. &nbsp;APY is variable and subject to change at any time without notice. &nbsp;No minimum opening deposit or minimum balance is required. The above testimonials are from actual clients and users of Origin. These clients have not been compensated for their testimonials. The experiences and opinions expressed are their own and may not be representative of the experiences of all clients. Individual results may vary. While no compensation was provided, a conflict of interest may still exist.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### App.tsx
+
+```tsx
+import NavigationBar from '@/components/useorigin-com/components/NavigationBar';
+import Hero from '@/components/useorigin-com/components/Hero';
+import SimplifyMoney from '@/components/useorigin-com/components/SimplifyMoney';
+import TrackEverything from '@/components/useorigin-com/components/TrackEverything';
+import AskAnything from '@/components/useorigin-com/components/AskAnything';
+
+import GrowMoney from '@/components/useorigin-com/components/GrowMoney';
+import InvestmentPerformance from '@/components/useorigin-com/components/InvestmentPerformance';
+import ForecastFuture from '@/components/useorigin-com/components/ForecastFuture';
+import ManageMoneyTogether from '@/components/useorigin-com/components/ManageMoneyTogether';
+import Testimonials from '@/components/useorigin-com/components/Testimonials';
+import WhatsNew from '@/components/useorigin-com/components/WhatsNew';
+import DownloadCta from '@/components/useorigin-com/components/DownloadCta';
+import Footer from '@/components/useorigin-com/components/Footer';
+import '@/components/useorigin-com/styles.css';
+
+export default function App() {
+  return (
+    <>
+      <div data-id="t-34">
+  <NavigationBar />
+  <Hero />
+  <SimplifyMoney />
+  <div className="divider" data-id="t-110" />
+  <TrackEverything />
+  <div className="divider" data-id="t-159" />
+  <AskAnything />
+  <GrowMoney />
+  <InvestmentPerformance />
+  <ForecastFuture />
+  <ManageMoneyTogether />
+  <Testimonials />
+  <WhatsNew />
+  <DownloadCta />
+  <Footer />
+  {/* Table Accordion Section */}
+  {/* Switch Toggle */}
+  {/* Referral Code Add all a[href] */}
+  {/* Finsweet Attributes */}
+  {/* Slick Slider */}
+  {/*
+
+*/}
+  <div id="intercom-frame" style={{position: 'absolute', opacity: 0, width: '1px', height: '1px', top: 0, left: 0, border: 'none', display: 'block', zIndex: -1, pointerEvents: 'none'}} aria-hidden="true" tabIndex={-1} title="Intercom" data-original-tag="iframe" data-id="t-509" />
+  <div className="intercom-lightweight-app" data-id="t-510">
+    <div className="intercom-lightweight-app-launcher intercom-launcher" role="button" tabIndex={0} aria-label="Open Intercom Messenger" aria-live="polite" data-id="t-511">
+      <div className="intercom-lightweight-app-launcher-icon intercom-lightweight-app-launcher-icon-open" data-id="t-512">
+        <img src="https://downloads.intercomcdn.com/i/o/jdreq482/691760/9d65cd39a22be161e9d0689e4bfc/e6e4972f76d5106adce35ef6316ddf29.png" alt="" className="intercom-lightweight-app-launcher-custom-icon-open" data-id="t-513" />
+      </div>
+      <div className="intercom-lightweight-app-launcher-icon intercom-lightweight-app-launcher-icon-minimize" data-id="t-514">
+        <svg width={24} height={24} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-id="t-515">
+          <use href="/extracted-icons/icon-503c32ea905f.svg#icon-503c32ea905f" data-id="t-516" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </>
+  );
+}
+
+```
+
+
+## Tailwind Configuration
+
+Custom colors detected: gradient-to-b, gradient-to-r, gradient-to-t, no-repeat, clip-text, gradient-to-br
+Make sure these are defined in your Tailwind configuration.
+
+Custom fonts detected: weight-normal
+Make sure these are defined in your Tailwind configuration.
+
+
+## Integration Instructions
+
+1. Review the App.tsx component to understand the complete implementation
+2. Identify which components and utilities you need for your use case
+3. Analyze the Tailwind v4 styles in index.css - integrate custom styles that differ from integrating Codebase
+4. Install the required NPM dependencies listed above
+5. Integrate the components into your project, adapting them to fit your architecture
+
+Focus on:
+- Understanding projects structure, adding above components into it
+- Understanding the component composition
+- Identifying reusable utilities and helpers
+- Adapting the styling to match your design system
